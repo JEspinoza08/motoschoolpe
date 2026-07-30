@@ -1,0 +1,9 @@
+export type ClassRow = {id:string;slug:string;name:string;description:string|null;level:string|null;duration_minutes:number;modality:string|null;price:number;capacity:number;image_url:string|null;active:boolean};
+export type MotorcycleRow = {id:string;slug:string;brand:string;model:string;year:number|null;displacement_cc:number|null;description:string|null;image_url:string|null;sale_price:number|null;rental_daily_price:number|null;security_deposit:number|null;available_for_sale:boolean;available_for_rent:boolean;stock:number;status:string};
+export const money=(v:number|null|undefined)=>`S/ ${Number(v||0).toFixed(2)}`;
+export const operationStatus:Record<string,string>={pending:'Pendiente',confirmed:'Confirmada',in_progress:'En proceso',completed:'Completada',cancelled:'Cancelada'};
+export const paymentStatus:Record<string,string>={pending:'Pendiente',paid:'Pagado',failed:'Fallido',refunded:'Reembolsado'};
+export const fulfillmentLabels:Record<string,string>={pending:'Pendiente',preparing:'Preparando pedido',ready:'Listo para entrega',in_transit:'En camino',delivered:'Entregado'};
+export function riderLevel(completed:number){if(completed<=0)return {label:'Principiante',progress:5,range:'Completa tu primera clase'};if(completed<=3)return {label:'Principiante · En progreso',progress:25,range:`${completed} de 3 clases`};if(completed<=6)return {label:'En progreso · Intermedio',progress:50,range:`${completed} de 6 clases`};if(completed<=10)return {label:'Intermedio · Avanzado',progress:75,range:`${completed} de 10 clases`};return {label:'Avanzado a más',progress:100,range:`${completed} clases completadas`}}
+
+export type ExperienceRow = {id:string;slug:string;name:string;description:string|null;location:string|null;starts_at:string|null;ends_at:string|null;price:number;capacity:number;image_url:string|null;active:boolean;created_at?:string};

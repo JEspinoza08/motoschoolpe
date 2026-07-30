@@ -1,0 +1,7 @@
+project_id = "motoschool-peru"
+[functions.create-culqi-payment]
+verify_jwt = true
+[functions.create-booking]
+verify_jwt = true
+[functions.create-commerce-operation]
+verify_jwt = true
